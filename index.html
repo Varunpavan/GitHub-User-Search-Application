@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub User Search</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <main class="main-container">
+
+        <!-- Header -->
+        <header class="header-section">
+            <div class="theme-btn-wrapper">
+                <button id="themeToggle" class="theme-btn">🌗 Toggle Theme</button>
+            </div>
+            <h1 class="main-title">GitHub User Search</h1>
+            <p class="main-subtitle">Search GitHub profiles instantly and explore repositories, followers, and activity.</p>
+        </header>
+
+        <!-- Search -->
+        <section class="search-section">
+            <form id="searchForm" class="search-form flex gap-2 mb-4">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search username (e.g. torvalds)..." />
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+
+            <!-- Search History chips -->
+            <div id="searchHistory" class="search-history flex flex-wrap items-center gap-2">
+                <!-- chips added by JS -->
+            </div>
+        </section>
+
+        <!-- Dynamic Views -->
+        <div id="displayArea">
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state">
+                <p class="empty-state-title">Enter a username to begin</p>
+                <p class="empty-state-subtitle">Explore repos, stats, and profile details</p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Syncing with GitHub API...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <p id="errorMessage" class="error-message"></p>
+                <p class="error-hint">Try a different user or check your connection.</p>
+            </div>
+
+            <!-- Profile Result -->
+            <div id="profileResult" class="profile-result hidden">
+                <!-- filled by JS -->
+            </div>
+
+        </div>
+    </main>
+
+    <script src="javascript.js"></script>
+</body>
+
+</html>
